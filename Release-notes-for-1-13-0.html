@@ -430,8 +430,9 @@ the value of another new option, <code>rust_cargo_profile</code>.</p>
 <h2 id="added-support-for-the-small-device-c-compiler-sdcc">Added support for the Small Device C Compiler (SDCC)</h2>
 <p>Meson can now detect and use <code>sdcc</code> to compile C code for small 8-bit
 microcontrollers.  Static libraries are created with <code>sdar</code>, and executables are
-produced in the Intel HEX (<code>.ihx</code>) format.  The new CPU families <code>f8</code>, <code>hc08</code>,
-<code>mcs51</code>, <code>padauk</code>, <code>stm8</code> and <code>z80</code> are recognized in cross files.</p>
+produced in the Intel HEX (<code>.ihx</code>) format, along with a <code>.cdb</code> debug file when
+<code>debug</code> is enabled.  The new CPU families <code>f8</code>, <code>hc08</code>, <code>mcs51</code>, <code>padauk</code>,
+<code>stm8</code> and <code>z80</code> are recognized in cross files.</p>
 <p>SDCC selects the target architecture with the <code>-m</code> option, which must be
 passed both when compiling and when linking.  Add it to the <code>c</code> entry of the
 <code>[binaries]</code> section so that it is used for all invocations of the compiler.
