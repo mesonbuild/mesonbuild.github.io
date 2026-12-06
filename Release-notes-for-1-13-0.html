@@ -306,6 +306,18 @@ and include directories, are ignored. A module is built for each different set
 of arguments, and shared by the targets that have the same one, so the files in
 the build directory are named <code>std.&lt;id&gt;.ifc</code>.</p>
 <p>The module is no longer built through a compiler cache, which cannot restore it.</p>
+<h2 id="meson-introspect-now-provides-info-about-meson_version-in-project">meson introspect now provides info about meson_version in project()</h2>
+<p>The <code>meson_version</code> field is specified in <a href="Reference-manual_functions.html#project"><ins><code>project()</code></ins></a> and is conceptually part
+of --projectinfo, so it is now exposed as an additional json key.</p>
+<p>It is sometimes necessary for redistributors to ask a much more specific
+question: "what is the minimum version requirement assuming meson's backwards
+compatibility policy". Although <code>meson_version</code> supports constraints other than
+<code>&gt;=</code>, it is not typically expected to be necessary. With <code>meson introspect --minimum-meson-version</code>
+it is now possible to retrieve the version number if and only if it represents a
+<code>&gt;=</code> constraint. This can then be directly filled in or compared against the
+dependency requirements of third-party packaging ecosystems, such as linux
+distribution recipes. Examples include Gentoo ebuild warning lints, or the RPM
+<code>%generate_buildrequires</code>.</p>
 <h2 id="persubproject-options-are-included-in-buildoptions-introspection">Per-subproject options are included in buildoptions introspection</h2>
 <p><code>meson introspect --buildoptions</code> and <code>meson-info/intro-buildoptions.json</code>
 now contain rows for per-subproject options in configured build

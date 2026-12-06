@@ -558,7 +558,8 @@ by sniffing environment variables like <code>CC</code> and <code>CFLAGS</code>.<
 <pre><code class="language-inc">$ meson introspect [-h] [--ast] [--benchmarks] [--buildoptions]
                    [--buildsystem-files] [--compilers] [--dependencies]
                    [--scan-dependencies] [--installed] [--install-plan]
-                   [--machines] [--projectinfo] [--targets] [--tests]
+                   [--machines] [--projectinfo] [--minimum-meson-version]
+                   [--targets] [--tests]
                    [--backend {ninja,none,vs,vs2010,vs2012,vs2013,vs2015,vs2017,vs2019,vs2022,vs2026,xcode}]
                    [-a] [-i] [-f]
                    [builddir]
@@ -585,6 +586,7 @@ options:
   --machines                            Information about host, build, and
                                         target machines.
   --projectinfo                         Information about projects.
+  --minimum-meson-version               List minimum required meson version.
   --targets                             List top level targets.
   --tests                               List all unit tests.
   --backend {ninja,none,vs,vs2010,vs2012,vs2013,vs2015,vs2017,vs2019,vs2022,vs2026,xcode}
