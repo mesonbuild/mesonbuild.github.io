@@ -248,7 +248,12 @@ To link to objects themselves, the <code>[[@&lt;object name&gt;]]</code> syntax 
 <p>These tags do <strong>not</strong> need to be put in inline code! A hotdoc extension handles
 the formatting here. If tags need to be placed (for instance, to include reference
 directly in code blocks), the <code>[[#&lt;remaining tag&gt;]]</code> syntax should be used.</p>
-<p>Examples:</p>
+<h3 id="examples">Examples</h3>
+<p>Source:</p>
+<pre><code>- Functions: [[executable]]
+- Methods: [[meson.version]]
+- Objects: [[@str]]</code></pre>
+<p>Rendered:</p>
 <ul>
 <li>Functions: <a href="Reference-manual_functions.html#executable"><ins><code>executable()</code></ins></a>
 </li>
@@ -258,6 +263,13 @@ directly in code blocks), the <code>[[#&lt;remaining tag&gt;]]</code> syntax sho
 </li>
 </ul>
 <p>Now the same in a code block:</p>
+<p>Source:</p>
+<pre><code>```meson
+[[#@str]] [[#executable]]('main', [
+    'file_@0@.cpp'.format([[#meson.version]])
+])
+```</code></pre>
+<p>Rendered:</p>
 <pre><code class="language-meson"><a href="Reference-manual_elementary_str.html"><ins>str</ins></a> <a href="Reference-manual_functions.html#executable"><ins>executable</ins></a>('main', [
     'file_@0@.cpp'.format(<a href="Reference-manual_builtin_meson.html#mesonversion"><ins>meson.version()</ins></a>)
 ])
